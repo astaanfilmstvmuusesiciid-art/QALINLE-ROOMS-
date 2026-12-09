@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView,View,Text,StyleSheet,ScrollView,TouchableOpacity,Image,TextInput,Alert,StatusBar } from 'react-native';
+import { SafeAreaView,View,Text,StyleSheet,ScrollView,TouchableOpacity,Image,TextInput,Alert,StatusBar,Linking } from 'react-native';
 
 const rooms=[
 {id:'standard',name:{en:'Standard Room',so:'Qol Caadi ah'},price:35,beds:'1 Double bed',image:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000'},
@@ -15,7 +15,7 @@ export default function App(){
   if(!fullName.trim()||!phone.trim()||!checkIn.trim()||!checkOut.trim()){Alert.alert(t('Missing information','Xog ayaa dhiman'),t('Complete your name, phone and dates.','Buuxi magaca, telefoonka iyo taariikhaha.'));return;}
   Alert.alert(t('Request prepared','Codsiga waa diyaar'),t('Your request is ready on this device. Contact the guest house to confirm availability.','Codsigaaga waa la diyaariyey. La xiriir guest house-ka si loo xaqiijiyo helitaanka qolka.'));
  };
- const whats=()=>Alert.alert(t('WhatsApp not configured','WhatsApp lama dejin'),t('The owner needs to add the official WhatsApp number.','Mulkiiluhu waa inuu ku daraa lambarka rasmiga ah ee WhatsApp-ka.'));
+ const whats=()=>{const message=t('Hello Qalinle Rooms, I would like to ask about room availability and booking.','Salaan Qalinle Rooms, waxaan rabaa inaan wax ka weydiiyo helitaanka qolalka iyo qabsashada.');Linking.openURL('https://wa.me/252638391116?text='+encodeURIComponent(message)).catch(()=>Alert.alert(t('Could not open WhatsApp','WhatsApp lama furi karin'),t('Please check that WhatsApp is installed.','Fadlan hubi in WhatsApp uu ku rakiban yahay.')));};
  return <SafeAreaView style={s.safe}><StatusBar barStyle="dark-content" backgroundColor="#F7F8F5"/>
  <View style={s.header}><View style={s.mark}><Text style={s.markText}>Q</Text></View><View style={{flex:1}}><Text style={s.brand}>QALINLE</Text><Text style={s.sub}>ROOMS & GUEST HOUSE · BORAMA</Text></View><TouchableOpacity style={s.lang} onPress={()=>setLang(so?'en':'so')}><Text style={s.langText}>{so?'EN':'SO'}</Text></TouchableOpacity></View>
  {tab==='home'&&<ScrollView contentContainerStyle={s.content}>
