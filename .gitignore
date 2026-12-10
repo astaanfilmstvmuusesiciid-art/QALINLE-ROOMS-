@@ -1,0 +1,7 @@
+node_modules/
+App-backup.js
+.expo/
+dist/
+build/
+*.apk
+*.aab
